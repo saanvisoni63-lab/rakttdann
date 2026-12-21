@@ -37,11 +37,8 @@ The stack is **MERN** (MongoDB, Express, React, Node.js) with a Vite frontend, J
 ### Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/saanvisoni63-lab/rakttdann.git
 ```
-
-Replace `<repository-url>` with this repository's Git URL and `<repository-folder>` with the directory Git creates.
 
 ### Install and run locally
 
@@ -57,7 +54,7 @@ cp client/.env.example client/.env
 npm run dev
 ```
 
-The web app opens at **http://localhost:5173** and the API runs at **http://localhost:5001/api** (health check: http://localhost:5001/health).
+The web app opens at **http://localhost:5173**.
 
 The example server config uses a local MongoDB instance, so Atlas is not needed for local development. Although the option is named `USE_IN_MEMORY_DB`, the local MongoDB data is persisted on disk in `server/.tmp/mongo-data/` and survives restarts. A fresh clone starts with an empty database.
 
