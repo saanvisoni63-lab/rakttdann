@@ -4,17 +4,15 @@ import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, PhoneCall, Droplets, Search, UserPlus, Send, HeartHandshake,
   MapPin, BadgeCheck, ClipboardList, Activity, ShieldCheck, Siren,
-  UsersRound, FileHeart, CheckCircle2, Quote, MessageSquare,
+  UsersRound, FileHeart,
 } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import Loading from '../components/Loading';
 import StatCounter from '../components/StatCounter';
 import BloodGroupCard from '../components/BloodGroupCard';
 import RequestCard from '../components/RequestCard';
 import Button from '../components/Button';
-import { statsApi, requestApi, donorApi, testimonialApi } from '../services/api';
-import { BLOOD_GROUPS, initials, relativeTime } from '../utils/format';
-import { useAuth } from '../context/AuthContext';
+import { statsApi, requestApi } from '../services/api';
+import { BLOOD_GROUPS } from '../utils/format';
 
 const steps = [
   { icon: UserPlus, title: 'Register as a donor', text: 'Create a private profile with your blood group and location. Your personal details stay protected.' },
@@ -33,13 +31,9 @@ const features = [
 export default function Home() {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
-  const { user } = useAuth();
   const [stats, setStats] = useState(null);
   const [availability, setAvailability] = useState({});
   const [requests, setRequests] = useState([]);
-  const [recentDonors, setRecentDonors] = useState([]);
-  const [testimonials, setTestimonials] = useState([]);
-  const [testimonialsLoaded, setTestimonialsLoaded] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -53,16 +47,6 @@ export default function Home() {
     requestApi.public({ limit: 3 })
       .then(({ data }) => active && setRequests(data.results))
       .catch(() => {});
-    donorApi.recent()
-      .then(({ data }) => active && setRecentDonors(data.donors))
-      .catch(() => {});
-    testimonialApi.list({ limit: 6 })
-      .then(({ data }) => {
-        if (!active) return;
-        setTestimonials(data.results || []);
-        setTestimonialsLoaded(true);
-      })
-      .catch(() => { if (active) setTestimonialsLoaded(true); });
     return () => { active = false; };
   }, []);
 
@@ -108,16 +92,16 @@ export default function Home() {
               </span>
             </motion.div>
             <motion.h1 {...heroChild}>
-              Donate Blood.
-              <span className="accent">Save Lives.</span>
+              Give blood.
+              <span className="accent">Give hope.</span>
             </motion.h1>
             <motion.p className="hero-sub" {...heroChild}>
               Connecting voluntary blood donors with people who need them. Every drop matters.
               Every donor makes a difference.
             </motion.p>
             <motion.div className="hero-actions" {...heroChild}>
-              <Button to="/find-donors" size="lg" icon={ArrowRight}>Find Blood Donors</Button>
-              <Button to="/register-donor" size="lg" variant="outline" icon={UserPlus}>Become a Donor</Button>
+              <Button to="/register-donor" size="lg" icon={ArrowRight}>Donate Blood</Button>
+              <Button to="/request-blood" size="lg" variant="outline" icon={HeartHandshake}>Request Blood</Button>
             </motion.div>
             <motion.div className="hero-trust" {...heroChild}>
               <div className="hero-trust-text">
@@ -126,6 +110,9 @@ export default function Home() {
                 </strong>
                 Verified profiles · Privacy-first contact
               </div>
+            </motion.div>
+            <motion.div className="hero-find-link" {...heroChild}>
+              Looking for a donor? <Link to="/find-donors">Search the donor network <ArrowRight size={14} /></Link>
             </motion.div>
           </motion.div>
 
@@ -138,18 +125,9 @@ export default function Home() {
             <div className="hero-visual-glass">
               <img src="/images/hero-donation.jpg" alt="Voluntary blood donor at a donation camp" />
               <div className="hero-visual-overlay" />
-              <div className="hero-top-badge"><CheckCircle2 size={14} /> Voluntary · Verified</div>
-              <div className="hero-float-card">
-                <div className="hero-float-icon"><ShieldCheck size={20} /></div>
-                <div>
-                  <strong>Donor privacy first</strong>
-                  <span>Contact shared only with consent</span>
-                </div>
-              </div>
-              <div className="hero-mini-stat">
-                <span className="hero-mini-stat-label">Ready to help</span>
-                <strong>{stats ? stats.registeredDonors.toLocaleString('en-IN') : '—'}</strong>
-                <span>registered donors</span>
+              <div className="hero-photo-caption">
+                <span>Care, shared freely.</span>
+                <span><ShieldCheck size={14} /> Privacy protected at every step</span>
               </div>
             </div>
           </motion.div>
@@ -250,9 +228,9 @@ export default function Home() {
               A focused platform that respects donor privacy while making requests easier to manage.
             </p>
           </Reveal>
-          <div className="grid-4">
+          <div className="grid-4 feature-editorial-grid">
             {features.map((feature, index) => (
-              <Reveal className="card feature-card" key={feature.title} delay={index * 0.07}>
+              <Reveal className="feature-card editorial-feature" key={feature.title} delay={index * 0.04}>
                 <div className="feature-icon"><feature.icon size={22} /></div>
                 <h3>{feature.title}</h3>
                 <p>{feature.text}</p>
@@ -286,32 +264,6 @@ export default function Home() {
 
 
 
-      {/* Recently registered donors */}
-      {recentDonors.length > 0 && (
-        <section className="section">
-          <div className="container">
-            <Reveal className="section-head center">
-              <span className="eyebrow">Community</span>
-              <h2 className="section-title">Recently joined donors</h2>
-              <p className="section-subtitle">Real profiles from people who volunteered to help.</p>
-            </Reveal>
-            <div className="grid-4">
-              {recentDonors.map((donor, index) => (
-                <Reveal className="card donor-spotlight" key={donor.id} delay={index * 0.07}>
-                  <div className="donor-spotlight-avatar">{donor.name.slice(0, 1).toUpperCase()}</div>
-                  <strong>{donor.name}</strong>
-                  <span className="donor-spotlight-group">{donor.bloodGroup}</span>
-                  <p>{donor.city ? `${donor.city}, ${donor.state}` : donor.state}</p>
-                  <span className={`pill pill-${donor.isAvailable ? 'green' : 'grey'}`}>
-                    {donor.isAvailable ? 'Available' : 'Unavailable'}
-                  </span>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Community trust */}
       <section className="section section-tint">
         <div className="container">
@@ -320,70 +272,23 @@ export default function Home() {
             <h2 className="section-title">Built around what donors care about</h2>
             <p className="section-subtitle">Clear safeguards that make volunteering simple and safe.</p>
           </Reveal>
-          <div className="grid-3">
-            <Reveal className="card testimonial-card" delay={0}>
+          <div className="grid-3 trust-editorial-grid">
+            <Reveal className="trust-point" delay={0}>
               <div className="testimonial-icon"><ShieldCheck size={22} /></div>
               <h3>Explicit consent</h3>
               <p>Your contact information is never shown in search results and is available only when you opt in.</p>
             </Reveal>
-            <Reveal className="card testimonial-card" delay={0.08}>
+            <Reveal className="trust-point" delay={0.04}>
               <div className="testimonial-icon"><BadgeCheck size={22} /></div>
               <h3>Verified profiles</h3>
               <p>Administrators review donor profiles, and verification status is shown on every public profile.</p>
             </Reveal>
-            <Reveal className="card testimonial-card" delay={0.16}>
+            <Reveal className="trust-point" delay={0.08}>
               <div className="testimonial-icon"><Activity size={22} /></div>
               <h3>Transparent requests</h3>
               <p>Every request has a tracking ID and status history, so requesters always know what is happening.</p>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* Community stories — real, moderator-approved submissions only */}
-      <section className="section testimonial-section">
-        <div className="container">
-          <Reveal className="section-head center">
-            <span className="eyebrow">Testimonials</span>
-            <h2 className="section-title">Experiences from our community</h2>
-            <p className="section-subtitle">
-              Stories shared by BloodBridge members and approved by our moderators.
-            </p>
-          </Reveal>
-
-          {!testimonialsLoaded ? (
-            <Loading text="Loading community stories..." />
-          ) : testimonials.length > 0 ? (
-            <div className="grid-3 story-grid">
-              {testimonials.map((story, index) => (
-                <Reveal className="card testi-card story-card" key={story.id} delay={index * 0.08}>
-                  <Quote className="story-quote-icon" size={26} aria-hidden="true" />
-                  <p className="testi-text story-quote">“{story.quote}”</p>
-                  <div className="testi-author story-author">
-                    <div className="testi-avatar">{initials(story.name)}</div>
-                    <div>
-                      <strong>{story.name}</strong>
-                      <span className="story-role">{story.role}</span>
-                      <time className="story-date" dateTime={story.createdAt}>
-                        {relativeTime(story.createdAt)}
-                      </time>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          ) : (
-            <Reveal className="story-empty">
-              <span className="story-empty-icon"><MessageSquare size={24} aria-hidden="true" /></span>
-              <h3>No stories shared yet</h3>
-              <p>
-                Once members share their experiences and our team approves them, you'll read them here.
-              </p>
-              <Link to={user ? '/dashboard?tab=stories' : '/login'} className="btn btn-primary btn-sm">
-                {user ? 'Share your story' : 'Log in to share yours'} <ArrowRight size={14} />
-              </Link>
-            </Reveal>
-          )}
         </div>
       </section>
 

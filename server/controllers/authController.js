@@ -160,7 +160,7 @@ export const forgotPassword = catchAsync(async (req, res) => {
   );
   await PasswordResetToken.create({ userId: user._id, tokenHash, expiresAt });
 
-  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5174';
   const link = `${clientUrl}/reset-password?token=${rawToken}`;
   const result = await sendEmail({
     to: user.email,

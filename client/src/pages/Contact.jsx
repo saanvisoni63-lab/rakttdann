@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Info, ShieldCheck, HelpCircle } from 'lucide-react';
+import { Phone, MapPin, Send, CheckCircle2, Info, ShieldCheck, HelpCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
@@ -132,11 +132,6 @@ export default function Contact() {
                 <div className="contact-icon"><ShieldCheck size={20} /></div>
                 <h4>Delivered to admin</h4>
                 <p>Your enquiry is stored securely and reviewed by our administrators.</p>
-              </Reveal>
-              <Reveal className="card contact-card" delay={0.14}>
-                <div className="contact-icon"><Mail size={20} /></div>
-                <h4>Email</h4>
-                <p>We reply to the email address you provide on this form.</p>
               </Reveal>
               <Reveal className="card contact-card" delay={0.2}>
                 <div className="contact-icon"><Phone size={20} /></div>

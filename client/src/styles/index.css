@@ -4,7 +4,7 @@
 
 :root {
   --red: #c71932;
-  --red-dark: #701326;
+  --red-dark: #641b2c;
   --red-light: #e54a5d;
   --red-050: #fff5f5;
   --red-100: #fdebed;
@@ -18,19 +18,20 @@
   --amber: #a86300;
   --amber-050: #fff6e6;
 
-  --shadow-sm: 0 6px 18px rgba(36, 26, 29, 0.06);
-  --shadow: 0 18px 45px rgba(112, 19, 38, 0.1);
-  --shadow-lg: 0 30px 80px rgba(112, 19, 38, 0.16);
+  --shadow-sm: 0 1px 3px rgba(36, 26, 29, 0.045);
+  --shadow: 0 8px 24px rgba(36, 26, 29, 0.075);
+  --shadow-lg: 0 16px 40px rgba(36, 26, 29, 0.12);
 
-  --radius-sm: 12px;
-  --radius: 18px;
-  --radius-lg: 28px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
 
   --container: 1220px;
   --nav-height: 78px;
   --announce-height: 38px;
 
-  --font-head: 'Poppins', system-ui, sans-serif;
+  --font-head: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Poppins', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
 
@@ -49,15 +50,13 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background: #fffaf9;
+  background: #fbfaf8;
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 10% 0%, rgba(199,25,50,0.05), transparent 28%),
-    radial-gradient(circle at 90% 10%, rgba(112,19,38,0.04), transparent 24%);
+  background-image: none;
 }
 
 body.no-scroll {

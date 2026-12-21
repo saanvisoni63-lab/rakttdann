@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
-  Menu, X, ArrowRight, ChevronDown, LayoutDashboard, ShieldCheck, LogOut, UserRound,
+  Menu, X, ChevronDown, LayoutDashboard, ShieldCheck, LogOut, UserRound,
 } from 'lucide-react';
 import Logo from './Logo';
 import { useAuth } from '../context/AuthContext';
@@ -69,12 +69,7 @@ export default function Navbar() {
           <span className="announce-item">
             <ShieldCheck size={13} /> A voluntary network with privacy-first contact sharing
           </span>
-          <div className="announce-actions">
-            <Link to="/track" className="announce-link">Track a request</Link>
-            <Link to="/register-donor" className="announce-cta announce-secondary">
-              Become a Donor <ArrowRight size={13} />
-            </Link>
-          </div>
+          <Link to="/track" className="announce-link">Track a request</Link>
         </div>
       </motion.div>
 

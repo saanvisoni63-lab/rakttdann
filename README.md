@@ -54,9 +54,27 @@ cp client/.env.example client/.env
 npm run dev
 ```
 
-The web app opens at **http://localhost:5173**.
+The web app opens at **http://localhost:5174** and the API runs at **http://localhost:5001/api** (health check: http://localhost:5001/health).
 
 The example server config uses a local MongoDB instance, so Atlas is not needed for local development. Although the option is named `USE_IN_MEMORY_DB`, the local MongoDB data is persisted on disk in `server/.tmp/mongo-data/` and survives restarts. A fresh clone starts with an empty database.
+
+### MongoDB Atlas configuration
+
+The API is currently configured to use MongoDB Atlas:
+
+- Cluster: `cluster0.hapdz24.mongodb.net`
+- Database: `bloodbridge`
+- Database user: `saanvisoni_db_user`
+- Local fallback: disabled with `USE_IN_MEMORY_DB=false`
+
+Keep the Atlas password in `server/.env` only. Do not add it to this README, commit it to Git, or paste it into source files:
+
+```dotenv
+MONGO_URI=mongodb+srv://saanvisoni_db_user:<URL_ENCODED_PASSWORD>@cluster0.hapdz24.mongodb.net/bloodbridge?retryWrites=true&w=majority
+USE_IN_MEMORY_DB=false
+```
+
+URL-encode reserved characters in the password before placing it in `MONGO_URI`. The Atlas cluster must also allow the API server's IP address under **Network Access**.
 
 ### Accounts and roles
 
@@ -92,8 +110,8 @@ Demo credentials must never be used in a shared or public deployment. Set strong
 | --- | --- |
 | `PORT` | API port (default `5001` locally). |
 | `NODE_ENV` | `development` or `production`. |
-| `MONGO_URI` | MongoDB Atlas connection string for a hosted database. |
-| `USE_IN_MEMORY_DB` | `true` uses local MongoDB with persistent storage in `server/.tmp/mongo-data`; set to `false` when using Atlas. |
+| `MONGO_URI` | MongoDB Atlas connection string for a hosted database. The configured cluster is `cluster0.hapdz24.mongodb.net`, using the `bloodbridge` database. |
+| `USE_IN_MEMORY_DB` | `true` uses local MongoDB with persistent storage in `server/.tmp/mongo-data`; set to `false` for the configured Atlas database. |
 | `JWT_SECRET` | Long random string used to sign access tokens. Generate with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`. |
 | `JWT_EXPIRES` | Token lifetime, e.g. `7d`. |
 | `RESET_TOKEN_EXPIRES_MINUTES` | Password reset token TTL (default `30`). |

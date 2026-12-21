@@ -14,12 +14,12 @@ export default function BloodGroupCard({ group, count, index = 0, onClick }) {
       type="button"
       className="group-card"
       onClick={() => onClick?.(group)}
-      initial={reduced ? false : { opacity: 0, y: 18 }}
+      initial={reduced ? false : { opacity: 0 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={reduced ? undefined : { y: -6, rotateX: 6, rotateY: -4 }}
-      whileTap={reduced ? undefined : { scale: 0.97 }}
+      whileHover={reduced ? undefined : { y: -2 }}
+      whileTap={reduced ? undefined : { scale: 0.99 }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.4, delay: index * 0.045 }}
+      transition={{ duration: 0.3, delay: index * 0.035 }}
       aria-label={`Find ${names[group]} donors`}
     >
       <div className="group-symbol">{group}</div>

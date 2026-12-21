@@ -10,6 +10,7 @@ import './styles/home.css';
 import './styles/pages.css';
 import './styles/dashboard.css';
 import './styles/testimonials.css';
+import './styles/editorial.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

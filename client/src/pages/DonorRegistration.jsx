@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  ArrowRight, HeartPulse, ShieldCheck, Info, CheckCircle2, LockKeyhole, Mail, Phone,
+  ArrowRight, HeartPulse, ShieldCheck, Info, CheckCircle2, LockKeyhole, Phone,
   UserRound, CalendarDays, MapPin, Eye, EyeOff,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -140,10 +140,7 @@ export default function DonorRegistration() {
                     </div>
                     <div className="field">
                       <label htmlFor="email">Email <span className="req">*</span></label>
-                      <div className="input-group">
-                        <span className="input-icon"><Mail size={16} /></span>
-                        <input id="email" type="email" className="input" placeholder="you@example.com" value={form.email} onChange={set('email')} aria-invalid={Boolean(errors.email)} />
-                      </div>
+                      <input id="email" type="email" className="input" placeholder="you@example.com" value={form.email} onChange={set('email')} aria-invalid={Boolean(errors.email)} />
                       {errors.email && <span className="field-error">{errors.email}</span>}
                     </div>
                     <div className="field">
